@@ -1,0 +1,22 @@
+# Puzzle inputs
+**/input/*
+!**/input/.gitkeep
+
+# Rust / Cargo build artifacts
+target/
+*.rs.bk
+*.pdb
+
+# mise local overrides
+mise.local.toml
+.mise.local.toml
+mise.*.local.toml
+.mise.*.local.toml
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
