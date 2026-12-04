@@ -11,7 +11,12 @@ fn part_one(input: &str, colors: &[char; 6]) -> Result<usize, Box<dyn Error>> {
             .position(|&color| color == value)
             .expect("unknown color in input");
 
-        let mut step_distance = (target_index + 6 - current_index) % 6;
+        // Calculate forward steps to the candidate color, wrapping around the 6-color cycle.
+        // From blue (current_index = 4) to green (candidate_index = 3).
+        // (3 + 6 - 4) % 6 = 5
+        // That means five steps forward: blue -> violet -> red -> orange -> yellow -> green.
+        // If the result is 0, the candidate is the current color.
+        let mut step_distance = (target_index + colors.len() - current_index) % colors.len();
 
         if step_distance == 0 {
             step_distance = 6;
